@@ -6,3 +6,14 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+-- Disable single quote autopairing in Verilog/SystemVerilog
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "verilog", "systemverilog" },
+  callback = function(event)
+    vim.keymap.set("i", "'", "'", {
+      buffer = event.buf,
+      noremap = true,
+    })
+  end,
+})
